@@ -1,1 +1,12 @@
-[]
+[
+ {
+  "id": "ep01-morkos",
+  "laikas_vilnius": "2026-12-14 08:00",
+  "laikas_utc": "2026-12-14T06:00Z",
+  "video": "videos/ep01-morkos.mp4",
+  "aprasymas": "aprasymai/ep01-morkos.txt",
+  "ai": true,
+  "instagram": "suplanuota",
+  "tiktok": "nesuplanuota"
+ }
+]
