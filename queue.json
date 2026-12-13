@@ -9,5 +9,15 @@
   "instagram": "suplanuota",
   "tiktok": "suplanuota",
   "metricool_id": 466782716
+ },
+ {
+  "id": "ep02-zaibas",
+  "laikas_vilnius": "2026-12-15 18:00",
+  "laikas_utc": "2026-12-15T16:00Z",
+  "video": "videos/ep02-zaibas.mp4",
+  "aprasymas": "aprasymai/ep02-zaibas.txt",
+  "ai": true,
+  "instagram": "suplanuota",
+  "tiktok": "nesuplanuota"
  }
 ]
