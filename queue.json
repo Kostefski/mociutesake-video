@@ -29,5 +29,15 @@
   "ai": true,
   "instagram": "suplanuota",
   "tiktok": "nesuplanuota"
+ },
+ {
+  "id": "ep04-spinatai",
+  "laikas_vilnius": "2026-12-17 18:00",
+  "laikas_utc": "2026-12-17T16:00Z",
+  "video": "videos/ep04-spinatai.mp4",
+  "aprasymas": "aprasymai/ep04-spinatai.txt",
+  "ai": true,
+  "instagram": "suplanuota",
+  "tiktok": "nesuplanuota"
  }
 ]
