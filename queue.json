@@ -19,5 +19,15 @@
   "ai": true,
   "instagram": "suplanuota",
   "tiktok": "nesuplanuota"
+ },
+ {
+  "id": "ep03-po-valgio",
+  "laikas_vilnius": "2026-12-16 18:00",
+  "laikas_utc": "2026-12-16T16:00Z",
+  "video": "videos/ep03-po-valgio.mp4",
+  "aprasymas": "aprasymai/ep03-po-valgio.txt",
+  "ai": true,
+  "instagram": "suplanuota",
+  "tiktok": "nesuplanuota"
  }
 ]
