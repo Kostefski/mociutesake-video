@@ -1,0 +1,50 @@
+name: Instagram
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'   # kas 15 min. (GitHub kartais vėluoja 5–20 min.)
+  push:
+    branches: [main]
+    paths: [queue.json, publish.py, .github/workflows/instagram.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ar yra ką kelti?
+        id: due
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime as d
+          q = json.load(open('queue.json'))
+          now = d.datetime.now(d.timezone.utc)
+          due = [p for p in q if p.get('instagram') == 'suplanuota' and d.datetime.fromisoformat(p['laikas_utc'].replace('Z', '+00:00')) <= now]
+          print('count=%d' % len(due))
+          PY
+      - name: Patikrinti raktą (po kiekvieno pakeitimo)
+        if: github.event_name != 'schedule'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python3 publish.py check
+      - name: Paskelbti
+        if: steps.due.outputs.count != '0'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python3 publish.py run
+      - name: Įrašyti būseną
+        if: always() && steps.due.outputs.count != '0'
+        run: |
+          git config user.name "mociutesake-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add queue.json
+          git diff --cached --quiet || (git commit -m "Instagram: būsena atnaujinta" && git pull --rebase && git push)
