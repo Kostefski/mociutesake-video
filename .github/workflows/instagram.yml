@@ -1,4 +1,5 @@
 name: Instagram
+# Kelia Instagram Reels iš queue.json. Raktas: Secrets → IG_ACCESS_TOKEN.
 
 on:
   schedule:
