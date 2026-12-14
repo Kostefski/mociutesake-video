@@ -3,7 +3,7 @@ name: Instagram
 
 on:
   schedule:
-    - cron: '*/15 * * * *'   # kas 15 min. (GitHub kartais vėluoja 5–20 min.)
+    - cron: '7,22,37,52 * * * *'   # kas 15 min., ne apvaliomis minutėmis (GitHub kartais vėluoja 5–20 min.)
   push:
     branches: [main]
     paths: [queue.json, publish.py, .github/workflows/instagram.yml]
