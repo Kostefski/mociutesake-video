@@ -32,8 +32,8 @@ jobs:
           due = [p for p in q if p.get('instagram') == 'suplanuota' and d.datetime.fromisoformat(p['laikas_utc'].replace('Z', '+00:00')) <= now]
           print('count=%d' % len(due))
           PY
-      - name: Patikrinti raktą (po kiekvieno pakeitimo)
-        if: github.event_name != 'schedule'
+      - name: Patikrinti raktą (po kiekvieno įkėlimo į repo)
+        if: github.event_name == 'push'
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: python3 publish.py check
