@@ -1,47 +1,49 @@
 [
-  {
-    "id": "ep01-morkos",
-    "laikas_vilnius": "2026-12-14 18:00",
-    "laikas_utc": "2026-12-14T16:00Z",
-    "video": "videos/ep01-morkos.mp4",
-    "aprasymas": "aprasymai/ep01-morkos.txt",
-    "ai": true,
-    "instagram": "suplanuota",
-    "tiktok": "suplanuota",
-    "metricool_id": 466782716,
-    "pastaba": "2026-12-14 18:22 paleista rankiniu push, nes zadintuvas nesuveike"
-  },
-  {
-    "id": "ep02-zaibas",
-    "laikas_vilnius": "2026-12-15 18:00",
-    "laikas_utc": "2026-12-15T16:00Z",
-    "video": "videos/ep02-zaibas.mp4",
-    "aprasymas": "aprasymai/ep02-zaibas.txt",
-    "ai": true,
-    "instagram": "suplanuota",
-    "tiktok": "suplanuota",
-    "metricool_id": 466817470
-  },
-  {
-    "id": "ep03-po-valgio",
-    "laikas_vilnius": "2026-12-16 18:00",
-    "laikas_utc": "2026-12-16T16:00Z",
-    "video": "videos/ep03-po-valgio.mp4",
-    "aprasymas": "aprasymai/ep03-po-valgio.txt",
-    "ai": true,
-    "instagram": "suplanuota",
-    "tiktok": "suplanuota",
-    "metricool_id": 466817488
-  },
-  {
-    "id": "ep04-spinatai",
-    "laikas_vilnius": "2026-12-17 18:00",
-    "laikas_utc": "2026-12-17T16:00Z",
-    "video": "videos/ep04-spinatai.mp4",
-    "aprasymas": "aprasymai/ep04-spinatai.txt",
-    "ai": true,
-    "instagram": "suplanuota",
-    "tiktok": "suplanuota",
-    "metricool_id": 466817509
-  }
+ {
+  "id": "ep01-morkos",
+  "laikas_vilnius": "2026-12-14 18:00",
+  "laikas_utc": "2026-12-14T16:00Z",
+  "video": "videos/ep01-morkos.mp4",
+  "aprasymas": "aprasymai/ep01-morkos.txt",
+  "ai": true,
+  "instagram": "paskelbta",
+  "tiktok": "suplanuota",
+  "metricool_id": 466782716,
+  "pastaba": "2026-12-14 18:22 paleista rankiniu push, nes zadintuvas nesuveike",
+  "instagram_nuoroda": "https://www.instagram.com/reel/Dg735VVhmzh/",
+  "instagram_paskelbta_utc": "2026-12-14T16:23:27+00:00"
+ },
+ {
+  "id": "ep02-zaibas",
+  "laikas_vilnius": "2026-12-15 18:00",
+  "laikas_utc": "2026-12-15T16:00Z",
+  "video": "videos/ep02-zaibas.mp4",
+  "aprasymas": "aprasymai/ep02-zaibas.txt",
+  "ai": true,
+  "instagram": "suplanuota",
+  "tiktok": "suplanuota",
+  "metricool_id": 466817470
+ },
+ {
+  "id": "ep03-po-valgio",
+  "laikas_vilnius": "2026-12-16 18:00",
+  "laikas_utc": "2026-12-16T16:00Z",
+  "video": "videos/ep03-po-valgio.mp4",
+  "aprasymas": "aprasymai/ep03-po-valgio.txt",
+  "ai": true,
+  "instagram": "suplanuota",
+  "tiktok": "suplanuota",
+  "metricool_id": 466817488
+ },
+ {
+  "id": "ep04-spinatai",
+  "laikas_vilnius": "2026-12-17 18:00",
+  "laikas_utc": "2026-12-17T16:00Z",
+  "video": "videos/ep04-spinatai.mp4",
+  "aprasymas": "aprasymai/ep04-spinatai.txt",
+  "ai": true,
+  "instagram": "suplanuota",
+  "tiktok": "suplanuota",
+  "metricool_id": 466817509
+ }
 ]
