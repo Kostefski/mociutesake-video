@@ -47,19 +47,17 @@ def check():
 
 
 def publish(video, caption, ai):
-    size = os.path.getsize(video)
-    body = {'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption, 'share_to_feed': 'true'}
+    # 2026-12-15: rupload (resumable) ėmė grąžinti ProcessingFailedError, todėl pirmiausia
+    # leidžiam Instagram pačiam parsisiųsti failą iš viešo repo (raw.githubusercontent).
+    repo = os.environ.get('GITHUB_REPOSITORY', 'Kostefski/mociutesake-video')
+    body = {'media_type': 'REELS', 'caption': caption, 'share_to_feed': 'true',
+            'video_url': f'https://raw.githubusercontent.com/{repo}/main/{video}'}
     if ai:
         body['is_ai_generated'] = 'true'
-    c = call(f'{API}/{IG}/media', body)
-    cid = c['id']
-    uri = c.get('uri') or f'https://rupload.facebook.com/ig-api-upload/v27.0/{cid}'
-    with open(video, 'rb') as f:
-        req = urllib.request.Request(uri, data=f.read(), headers={'Authorization': 'OAuth ' + TOKEN, 'offset': '0', 'file_size': str(size)})
-        try:
-            urllib.request.urlopen(req, timeout=600).read()
-        except urllib.error.HTTPError as e:
-            raise RetryError('įkėlimas: ' + e.read().decode('utf-8', 'replace').replace(TOKEN, '***')[:300])
+    try:
+        cid = call(f'{API}/{IG}/media', body)['id']
+    except MetaError as e:
+        raise RetryError('konteineris: ' + str(e))
     for _ in range(60):
         s = call(f'{API}/{cid}?fields=status_code,status')
         if s.get('status_code') == 'FINISHED':
