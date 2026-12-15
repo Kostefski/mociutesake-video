@@ -20,11 +20,13 @@
   "video": "videos/ep02-zaibas.mp4",
   "aprasymas": "aprasymai/ep02-zaibas.txt",
   "ai": true,
-  "instagram": "suplanuota",
+  "instagram": "paskelbta",
   "tiktok": "suplanuota",
   "metricool_id": 466817470,
   "instagram_klaida": "įkėlimas: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
-  "bandymai": 0
+  "bandymai": 0,
+  "instagram_nuoroda": "https://www.instagram.com/reel/Dg-g-xVKTTM/",
+  "instagram_paskelbta_utc": "2026-12-15T17:01:03+00:00"
  },
  {
   "id": "ep03-po-valgio",
