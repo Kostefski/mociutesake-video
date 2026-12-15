@@ -20,9 +20,10 @@
   "video": "videos/ep02-zaibas.mp4",
   "aprasymas": "aprasymai/ep02-zaibas.txt",
   "ai": true,
-  "instagram": "suplanuota",
+  "instagram": "klaida",
   "tiktok": "suplanuota",
-  "metricool_id": 466817470
+  "metricool_id": 466817470,
+  "instagram_klaida": "įkėlimas: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
  },
  {
   "id": "ep03-po-valgio",
