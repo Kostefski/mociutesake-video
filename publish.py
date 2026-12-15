@@ -18,6 +18,13 @@ class MetaError(Exception):
     pass
 
 
+class RetryError(MetaError):
+    """Klaida prieš media_publish: dar niekas nepaskelbta, galima bandyti dar kartą."""
+
+
+MAX_TRIES = 4  # kas 15 min. -> ~45 min. bandymų
+
+
 def call(url, data=None, headers=None):
     h = {'Authorization': 'Bearer ' + TOKEN, **(headers or {})}
     if isinstance(data, dict):
@@ -52,18 +59,21 @@ def publish(video, caption, ai):
         try:
             urllib.request.urlopen(req, timeout=600).read()
         except urllib.error.HTTPError as e:
-            raise MetaError('įkėlimas: ' + e.read().decode('utf-8', 'replace').replace(TOKEN, '***')[:300])
+            raise RetryError('įkėlimas: ' + e.read().decode('utf-8', 'replace').replace(TOKEN, '***')[:300])
     for _ in range(60):
         s = call(f'{API}/{cid}?fields=status_code,status')
         if s.get('status_code') == 'FINISHED':
             break
         if s.get('status_code') in ('ERROR', 'EXPIRED'):
-            raise MetaError('apdorojimas: ' + json.dumps(s)[:300])
+            raise RetryError('apdorojimas: ' + json.dumps(s)[:300])
         time.sleep(10)
     else:
-        raise MetaError('Instagram per ilgai apdoroja, konteineris ' + cid)
+        raise RetryError('Instagram per ilgai apdoroja, konteineris ' + cid)
     pid = call(f'{API}/{IG}/media_publish', {'creation_id': cid})['id']
-    return call(f'{API}/{pid}?fields=permalink').get('permalink', pid)
+    try:
+        return call(f'{API}/{pid}?fields=permalink').get('permalink', pid)
+    except MetaError:
+        return 'paskelbta, id ' + pid  # jau paskelbta: nekartoti
 
 
 def run():
@@ -84,10 +94,14 @@ def run():
             p['instagram_paskelbta_utc'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
             print('PASKELBTA', p['instagram_nuoroda'])
         except MetaError as e:
-            p['instagram'] = 'klaida'
+            p['bandymai'] = p.get('bandymai', 0) + 1
             p['instagram_klaida'] = str(e)
-            failed = True
-            print('KLAIDA', p['id'], e)
+            if isinstance(e, RetryError) and p['bandymai'] < MAX_TRIES:
+                print('Nepavyko, bandysiu kitą kartą (%d/%d):' % (p['bandymai'], MAX_TRIES), p['id'], e)
+            else:
+                p['instagram'] = 'klaida'
+                failed = True
+                print('KLAIDA', p['id'], e)
         json.dump(q, open(QUEUE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if failed:
         sys.exit(1)  # raudonas Actions paleidimas – matosi GitHub'e
