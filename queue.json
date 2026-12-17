@@ -82,5 +82,15 @@
   "ai": true,
   "instagram": "sustabdyta",
   "tiktok": "nesuplanuota"
+ },
+ {
+  "id": "ep08-skersvejis",
+  "laikas_vilnius": "2026-12-22 18:00",
+  "laikas_utc": "2026-12-22T16:00Z",
+  "video": "videos/ep08-skersvejis.mp4",
+  "aprasymas": "aprasymai/ep08-skersvejis.txt",
+  "ai": true,
+  "instagram": "sustabdyta",
+  "tiktok": "nesuplanuota"
  }
 ]
