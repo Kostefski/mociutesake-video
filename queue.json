@@ -61,7 +61,8 @@
   "aprasymas": "aprasymai/ep05-televizorius.txt",
   "ai": true,
   "instagram": "sustabdyta",
-  "tiktok": "nesuplanuota"
+  "tiktok": "suplanuota",
+  "metricool_id": 473558718
  },
  {
   "id": "ep06-slapios-kojos",
@@ -71,7 +72,8 @@
   "aprasymas": "aprasymai/ep06-slapios-kojos.txt",
   "ai": true,
   "instagram": "sustabdyta",
-  "tiktok": "nesuplanuota"
+  "tiktok": "suplanuota",
+  "metricool_id": 473558772
  },
  {
   "id": "ep07-pirstai",
@@ -81,7 +83,8 @@
   "aprasymas": "aprasymai/ep07-pirstai.txt",
   "ai": true,
   "instagram": "sustabdyta",
-  "tiktok": "nesuplanuota"
+  "tiktok": "suplanuota",
+  "metricool_id": 473558813
  },
  {
   "id": "ep08-skersvejis",
@@ -91,6 +94,7 @@
   "aprasymas": "aprasymai/ep08-skersvejis.txt",
   "ai": true,
   "instagram": "sustabdyta",
-  "tiktok": "nesuplanuota"
+  "tiktok": "suplanuota",
+  "metricool_id": 473558873
  }
 ]
