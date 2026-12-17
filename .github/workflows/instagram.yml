@@ -31,9 +31,10 @@ jobs:
           now = d.datetime.now(d.timezone.utc)
           due = [p for p in q if p.get('instagram') == 'suplanuota' and d.datetime.fromisoformat(p['laikas_utc'].replace('Z', '+00:00')) <= now]
           print('count=%d' % len(due))
+          print('pending=%d' % sum(1 for p in q if p.get('instagram') == 'suplanuota'))
           PY
       - name: Patikrinti raktą (po kiekvieno įkėlimo į repo)
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && steps.due.outputs.pending != '0'
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: python3 publish.py check
