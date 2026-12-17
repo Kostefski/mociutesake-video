@@ -52,5 +52,15 @@
   "tiktok": "suplanuota",
   "metricool_id": 466817509,
   "pastaba": "2026-12-17 IG paskyra sustabdyta, robotukas pristabdytas"
+ },
+ {
+  "id": "ep05-televizorius",
+  "laikas_vilnius": "2026-12-18 18:00",
+  "laikas_utc": "2026-12-18T16:00Z",
+  "video": "videos/ep05-televizorius.mp4",
+  "aprasymas": "aprasymai/ep05-televizorius.txt",
+  "ai": true,
+  "instagram": "sustabdyta",
+  "tiktok": "nesuplanuota"
  }
 ]
