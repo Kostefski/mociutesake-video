@@ -96,5 +96,55 @@
   "instagram": "sustabdyta",
   "tiktok": "suplanuota",
   "metricool_id": 473558873
+ },
+ {
+  "id": "ep11-nukrites-kasnis",
+  "laikas_vilnius": "2026-12-25 18:00",
+  "laikas_utc": "2026-12-25T16:00Z",
+  "video": "videos/ep11-nukrites-kasnis.mp4",
+  "aprasymas": "aprasymai/ep11-nukrites-kasnis.txt",
+  "ai": true,
+  "instagram": "sustabdyta",
+  "tiktok": "nesuplanuota"
+ },
+ {
+  "id": "ep09-telefonas",
+  "laikas_vilnius": "2026-12-26 18:00",
+  "laikas_utc": "2026-12-26T16:00Z",
+  "video": "videos/ep09-telefonas.mp4",
+  "aprasymas": "aprasymai/ep09-telefonas.txt",
+  "ai": true,
+  "instagram": "sustabdyta",
+  "tiktok": "nesuplanuota"
+ },
+ {
+  "id": "ep13-nagai",
+  "laikas_vilnius": "2026-12-27 18:00",
+  "laikas_utc": "2026-12-27T16:00Z",
+  "video": "videos/ep13-nagai.mp4",
+  "aprasymas": "aprasymai/ep13-nagai.txt",
+  "ai": true,
+  "instagram": "sustabdyta",
+  "tiktok": "nesuplanuota"
+ },
+ {
+  "id": "ep10-ciaudulys",
+  "laikas_vilnius": "2026-12-28 18:00",
+  "laikas_utc": "2026-12-28T16:00Z",
+  "video": "videos/ep10-ciaudulys.mp4",
+  "aprasymas": "aprasymai/ep10-ciaudulys.txt",
+  "ai": true,
+  "instagram": "sustabdyta",
+  "tiktok": "nesuplanuota"
+ },
+ {
+  "id": "ep12-skutimasis",
+  "laikas_vilnius": "2026-12-29 18:00",
+  "laikas_utc": "2026-12-29T16:00Z",
+  "video": "videos/ep12-skutimasis.mp4",
+  "aprasymas": "aprasymai/ep12-skutimasis.txt",
+  "ai": true,
+  "instagram": "sustabdyta",
+  "tiktok": "nesuplanuota"
  }
 ]
