@@ -6,7 +6,6 @@ Eilė: komentarai.json. Įrašus deda tik tools/fb.py komentaras ... --taip (sav
   python komentarai.py rezervuoti  – pažymėti suėjusius „siunčiama“ (workflow tai iškart įrašo į GitHub)
   python komentarai.py run         – paskelbti tik šio paleidimo rezervuotus
 Apsauga nuo dublikatų: be įrašytos rezervacijos nesiunčiama, o nutrūkusi rezervacija tampa „neaišku“ ir nekartojama.
-(Esamų komentarų perskaityti negalim: tam Meta reikia pages_read_user_content.)
 Aplinka: FB_ACCESS_TOKEN (GitHub Secret). Rakto niekada nespausdina.
 """
 import json, os, sys, urllib.error, urllib.parse, urllib.request
@@ -86,8 +85,9 @@ def check():
         sys.exit('Nėra FB_ACCESS_TOKEN')
     turi = {p['permission'] for p in call('me/permissions', TOKEN)['data'] if p['status'] == 'granted'}
     page_token()
-    if 'pages_manage_engagement' not in turi:
-        sys.exit('Raktas dar senas: trūksta pages_manage_engagement')
+    truksta = {'pages_manage_engagement', 'pages_read_user_content'} - turi  # be antrosios Meta atmeta ir rašymą
+    if truksta:
+        sys.exit('Raktui trūksta teisių: ' + ', '.join(sorted(truksta)))
     print('Raktas veikia, komentarų teisė yra')
 
 
