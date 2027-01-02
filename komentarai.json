@@ -5,7 +5,9 @@
   "laikas_vilnius": "2027-01-02 18:30",
   "laikas_utc": "2027-01-02T16:30Z",
   "tekstas": "O žaibas du kartus į tą pačią vietą tikrai netrenkia? Į vieną parko prižiūrėtoją jis trenkė septynis kartus. Jo istorija mūsų puslapyje. Sek močiutę 👵",
-  "busena": "siunčiama",
-  "run": "53325052809-1"
+  "busena": "klaida",
+  "run": "53325052809-1",
+  "bandymai": 1,
+  "klaida": "{\"error\":{\"message\":\"(#200) The permission(s) pages_read_user_content are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"APPxnIwLZZAZO1aWPAsFRvM\"}}"
  }
 ]
