@@ -43,10 +43,19 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: python3 publish.py run
+      - name: Facebook komentarai
+        id: fb
+        if: always() && steps.due.outcome == 'success'
+        env:
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+        run: |
+          n=$(python3 komentarai.py due)
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+          if [ "$n" != "0" ]; then python3 komentarai.py run; fi
       - name: Įrašyti būseną
-        if: always() && steps.due.outputs.count != '0'
+        if: always() && (steps.due.outputs.count != '0' || (steps.fb.outputs.count != '' && steps.fb.outputs.count != '0'))
         run: |
           git config user.name "mociutesake-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add queue.json
-          git diff --cached --quiet || (git commit -m "Instagram: būsena atnaujinta" && git pull --rebase && git push)
+          git add queue.json komentarai.json
+          git diff --cached --quiet || (git commit -m "Būsena atnaujinta" && git pull --rebase && git push)
