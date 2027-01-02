@@ -49,9 +49,22 @@ jobs:
         env:
           FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
         run: |
+          git pull --rebase --autostash --quiet
           n=$(python3 komentarai.py due)
           echo "count=$n" >> "$GITHUB_OUTPUT"
-          if [ "$n" != "0" ]; then python3 komentarai.py run; fi
+          if [ "$n" = "0" ]; then
+            # po kodo ar eilės pakeitimo patikrinam, ar raktas dar veikia
+            if [ "$GITHUB_EVENT_NAME" = "push" ]; then python3 komentarai.py check; fi
+            exit 0
+          fi
+          # Rezervacija įrašoma į GitHub prieš siunčiant: jei nepavyksta, nieko nesiunčiam
+          python3 komentarai.py rezervuoti
+          git config user.name "mociutesake-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add komentarai.json
+          git commit -q -m "Facebook komentaras: siunčiama"
+          git push -q
+          python3 komentarai.py run
       - name: Įrašyti būseną
         if: always() && (steps.due.outputs.count != '0' || (steps.fb.outputs.count != '' && steps.fb.outputs.count != '0'))
         run: |

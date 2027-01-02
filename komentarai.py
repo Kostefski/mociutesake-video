@@ -2,8 +2,11 @@
 
 Eilė: komentarai.json. Įrašus deda tik tools/fb.py komentaras ... --taip (savininko OK kiekvienam tekstui).
   python komentarai.py check   – ar raktas turi komentarų teisę
-  python komentarai.py due     – kiek komentarų jau laikas kelti
-  python komentarai.py run     – paskelbti suėjusius
+  python komentarai.py due         – kiek įrašų reikia tvarkyti dabar
+  python komentarai.py rezervuoti  – pažymėti suėjusius „siunčiama“ (workflow tai iškart įrašo į GitHub)
+  python komentarai.py run         – paskelbti tik šio paleidimo rezervuotus
+Apsauga nuo dublikatų: be įrašytos rezervacijos nesiunčiama, o nutrūkusi rezervacija tampa „neaišku“ ir nekartojama.
+(Esamų komentarų perskaityti negalim: tam Meta reikia pages_read_user_content.)
 Aplinka: FB_ACCESS_TOKEN (GitHub Secret). Rakto niekada nespausdina.
 """
 import json, os, sys, urllib.error, urllib.parse, urllib.request
@@ -13,6 +16,7 @@ API = 'https://graph.facebook.com/v27.0'
 PAGE = '1588151797707449'
 QUEUE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'komentarai.json')
 TOKEN = os.environ.get('FB_ACCESS_TOKEN', '').strip()
+RUN = os.environ.get('GITHUB_RUN_ID', 'vietinis') + '-' + os.environ.get('GITHUB_RUN_ATTEMPT', '1')
 MAX_TRIES = 6  # kas 15 min. -> ~1,5 val.
 STOP_CODES = (10, 190, 200, 368)  # teisės, negaliojantis raktas, Facebook laiko šlamštu: nekartoti
 
@@ -61,6 +65,16 @@ def due(q):
     return [p for p in q if p['busena'] == 'suplanuota' and datetime.fromisoformat(p['laikas_utc'].replace('Z', '+00:00')) <= now]
 
 
+def rezervuoti():
+    q = load()
+    for p in q:
+        if p['busena'] == 'siunčiama':
+            p.update(busena='neaišku', run=RUN, klaida='ankstesnis paleidimas nutrūko, patikrinti ranka')
+    for p in due(q):
+        p.update(busena='siunčiama', run=RUN)
+    save(q)
+
+
 def page_token():
     if not TOKEN:
         raise MetaError('Nėra FB_ACCESS_TOKEN', 190)
@@ -77,28 +91,18 @@ def check():
     print('Raktas veikia, komentarų teisė yra')
 
 
-def jau_yra(video, text, tok):
-    """Ar puslapis jau parašė tokį komentarą (apsauga nuo dublikato)."""
-    r = call(f'{video}/comments?fields=from,message&limit=100', tok)
-    return any(c.get('message', '').strip() == text and c.get('from', {}).get('id', PAGE) == PAGE for c in r.get('data', []))
-
-
 def publish(p, tok):
     st = call(p['video_id'] + '?fields=status', tok).get('status', {})
     if st.get('publishing_phase', {}).get('publish_status') != 'published':
         raise MetaError('video dar nepaskelbtas')
-    if jau_yra(p['video_id'], p['tekstas'], tok):
-        return 'jau buvo'
     return call(p['video_id'] + '/comments', tok, {'message': p['tekstas']})['id']
 
 
 def run():
     q = load()
-    todo = due(q)
-    if not todo:
-        return print('Komentarų kelti dar nereikia')
+    todo = [p for p in q if p['busena'] == 'siunčiama' and p.get('run') == RUN]
     tok = None
-    blogai = False
+    blogai = any(p['busena'] == 'neaišku' and p.get('run') == RUN for p in q)
     for p in todo:
         try:
             tok = tok or page_token()
@@ -118,11 +122,12 @@ def run():
                 blogai = True
                 print('KLAIDA', p['id'], e)
             else:
+                p['busena'] = 'suplanuota'
                 print(f"Nepavyko, bandysiu vėliau ({p['bandymai']}/{MAX_TRIES}):", p['id'], e)
         save(q)
         if p['busena'] == 'klaida':
             for kitas in todo:  # viena rimta klaida: likusių nesiunčiam ir kas 15 min. nebandom
-                if kitas['busena'] == 'suplanuota':
+                if kitas['busena'] in ('suplanuota', 'siunčiama'):
                     kitas.update(busena='klaida', klaida='sustabdyta dėl ankstesnės klaidos')
             save(q)
             break
@@ -133,8 +138,9 @@ def run():
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'due'
     if cmd == 'due':
-        print(len(due(load())))
-    elif cmd in ('check', 'run'):
-        {'check': check, 'run': run}[cmd]()
+        q = load()
+        print(len(due(q)) + sum(p['busena'] == 'siunčiama' for p in q))
+    elif cmd in ('check', 'rezervuoti', 'run'):
+        {'check': check, 'rezervuoti': rezervuoti, 'run': run}[cmd]()
     else:
         sys.exit(__doc__)
